@@ -1,0 +1,13 @@
+[
+  {"capability":"application code and routes","source":"uploaded ZIP","outcome":"migrate","status":"verified","next_action":"All existing routes retained; routing test and production build pass."},
+  {"capability":"database schema","source":"Drizzle SQL migrations","outcome":"migrate","status":"verified","next_action":"Three migrations applied successfully to Lovable Cloud."},
+  {"capability":"existing database records","source":"no record export attached","outcome":"migrate","status":"pending","next_action":"If existing records must be retained, supply CSV or JSON exports of application tables."},
+  {"capability":"existing auth identities","source":"no user export attached","outcome":"migrate","status":"pending","next_action":"If existing users must be retained, supply their email addresses and original user IDs."},
+  {"capability":"new-account onboarding","source":"existing auth code and user request","outcome":"update","status":"implemented","next_action":"Auto-confirm is enabled and the profile/role trigger exists; live sign-up was not exercised to avoid leaving test users on the real leaderboard."},
+  {"capability":"authorization and public location fuzzing","source":"application code and SQL migrations","outcome":"update","status":"verified","next_action":"Protected backend roles installed; browser checks confirm fuzzed positions and hidden names, notes and photos in public view."},
+  {"capability":"uploaded media","source":"bundled JPG, PNG and SVG assets","outcome":"preserve","status":"verified","next_action":"Existing assets retained and visually checked in the running app."},
+  {"capability":"AI and weather providers","source":"existing Lovable AI Gateway and weather server code","outcome":"preserve","status":"verified","next_action":"Existing provider code retained; provider tests pass and live weather rendered. No new paid runtime calls added."},
+  {"capability":"public weather refresh endpoint and schedule","source":"existing API route and cron authentication","outcome":"preserve","status":"implemented","next_action":"Unauthenticated requests return 401; an external schedule was not included in the ZIP and remains unverified."},
+  {"capability":"configuration","source":"project-managed public backend configuration","outcome":"preserve","status":"verified","next_action":"Current public backend configuration is committed; no private source credentials were copied from the upload."},
+  {"capability":"verification and source delivery","source":"user request","outcome":"verify","status":"verified","next_action":"28 automated tests, browser checks and build pass; clean source ZIP prepared for delivery."}
+]

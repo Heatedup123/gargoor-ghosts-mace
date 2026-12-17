@@ -1,0 +1,56 @@
+/** Draws a certificate on a canvas and returns it as a PNG data URL. Browser only. */
+export function drawCertificate(c: { kicker: string; title: string; name: string; lines: string[]; id: string }): string {
+  const W = 1400;
+  const H = 990;
+  const cv = document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const x = cv.getContext("2d");
+  if (!x) return "";
+  x.fillStyle = "#FBF6EA";
+  x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#0A3D5C";
+  x.lineWidth = 6;
+  x.strokeRect(40, 40, W - 80, H - 80);
+  x.strokeStyle = "#E8C77A";
+  x.lineWidth = 3;
+  x.strokeRect(58, 58, W - 116, H - 116);
+  // wave band
+  x.fillStyle = "#0A3D5C";
+  x.beginPath();
+  x.moveTo(61, H - 61);
+  x.lineTo(61, H - 150);
+  for (let i = 0; i <= 12; i++) x.quadraticCurveTo(61 + (i + 0.5) * 106.5, H - 150 + (i % 2 ? 34 : -34), 61 + (i + 1) * 106.5, H - 150);
+  x.lineTo(W - 61, H - 61);
+  x.closePath();
+  x.fill();
+  x.textAlign = "center";
+  x.fillStyle = "#0A3D5C";
+  x.font = "600 26px Georgia, serif";
+  x.fillText("GARGOOR GHOSTS · AL DHAFRA", W / 2, 150);
+  x.fillStyle = "#B8862B";
+  x.font = "600 24px Georgia, serif";
+  x.fillText(c.kicker.toUpperCase(), W / 2, 225);
+  x.fillStyle = "#0A3D5C";
+  x.font = "700 68px Georgia, serif";
+  x.fillText(c.title, W / 2, 320);
+  x.font = "italic 30px Georgia, serif";
+  x.fillStyle = "#4A5B66";
+  x.fillText("presented to", W / 2, 395);
+  x.fillStyle = "#0A3D5C";
+  x.font = "700 60px Georgia, serif";
+  x.fillText(c.name, W / 2, 480);
+  x.strokeStyle = "#E8C77A";
+  x.lineWidth = 3;
+  x.beginPath();
+  x.moveTo(W / 2 - 260, 510);
+  x.lineTo(W / 2 + 260, 510);
+  x.stroke();
+  x.fillStyle = "#33444F";
+  x.font = "30px Georgia, serif";
+  c.lines.forEach((l, i) => x.fillText(l, W / 2, 580 + i * 50));
+  x.fillStyle = "#FBF6EA";
+  x.font = "600 22px Georgia, serif";
+  x.fillText(`Certificate ${c.id} · ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, W / 2, H - 88);
+  return cv.toDataURL("image/png");
+}
